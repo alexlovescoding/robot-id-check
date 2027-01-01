@@ -142,7 +142,7 @@ def clean(src, dst):
                     u, new = maps[k, j]
                     m[:, j] = new[np.searchsorted(u, m[:, j])]
             i, field = t.schema.get_field_index(k), t.schema.field(k)
-            m = m.astype(field.type.value_type.to_pandas_dtype())
+            m = m.astype(f"f{field.type.value_type.bit_width // 8}")     # float16, 32 or 64, as in the source
             t = t.set_column(i, field, pa.array(m.tolist(), type=field.type))
             fresh[k].append(m.astype(np.float64))
         pq.write_table(t, f)
