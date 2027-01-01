@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-id-check"
+version = "0.1.0"
+description = "Find and remove the calibration fingerprint hidden in LeRobot joint data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["numpy", "pyarrow", "safetensors"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+robot-id-check = "robot_id_check:main"
+
+[tool.setuptools]
+py-modules = ["robot_id_check"]
